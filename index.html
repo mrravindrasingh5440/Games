@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container theme-neon" id="game">
+
+    <header>
+        <div class="eyebrow">✦ THE CLASSIC GAME ✦</div>
+        <h1>Tic Tac Toe <span>PRO</span></h1>
+        <p id="subtitle">Choose your mode and play!</p>
+    </header>
+
+    <div class="mode-buttons">
+        <button id="twoPlayer" class="active">👥 2 Player</button>
+        <button id="computer">🤖 VS Computer</button>
+    </div>
+
+    <div class="difficulty">
+        <select id="level">
+            <option value="easy">AI: Easy</option>
+            <option value="medium">AI: Medium</option>
+            <option value="hard" selected>AI: Hard</option>
+        </select>
+    </div>
+
+    <div class="scoreboard">
+
+        <div class="score-card">
+            <h3 id="playerX" class="player-label x">PLAYER X</h3>
+            <div class="symbol x">X</div>
+            <div class="score" id="scoreX">0</div>
+        </div>
+
+        <div class="turn-card">
+            <small>CURRENT TURN</small>
+            <h2 id="turn">X</h2>
+            <p id="round">Round 1</p>
+        </div>
+
+        <div class="score-card">
+            <h3 id="playerO" class="player-label o">PLAYER O</h3>
+            <div class="symbol o">O</div>
+            <div class="score" id="scoreO">0</div>
+        </div>
+
+    </div>
+
+    <div class="board" id="board">
+
+        <button class="cell" data-index="0"></button>
+        <button class="cell" data-index="1"></button>
+        <button class="cell" data-index="2"></button>
+
+        <button class="cell" data-index="3"></button>
+        <button class="cell" data-index="4"></button>
+        <button class="cell" data-index="5"></button>
+
+        <button class="cell" data-index="6"></button>
+        <button class="cell" data-index="7"></button>
+        <button class="cell" data-index="8"></button>
+
+        <div class="winner-line" id="winnerLine"></div>
+
+    </div>
+
+    <div id="message">X's Turn</div>
+
+    <div class="controls">
+        <button id="newGame">↻ New Game</button>
+        <button id="resetScore">🏆 Reset Score</button>
+        <button id="changeTheme">🎨 Theme</button>
+    </div>
+
+    <footer>
+        <span>TIC TAC TOE PRO</span>
+        <span id="themeName">Ravindra</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
