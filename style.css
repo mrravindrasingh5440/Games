@@ -1,0 +1,463 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    font-family: 'Nunito', sans-serif;
+    background: var(--body-bg);
+    color: var(--text);
+    transition: 0.5s;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 720px;
+    padding: 25px;
+    border-radius: 28px;
+    background: var(--container-bg);
+    border: 2px solid var(--border);
+    box-shadow: 0 0 30px var(--glow);
+    text-align: center;
+    transition: 0.5s;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    margin: 0;
+    color: var(--line);
+    text-shadow: 0 0 15px var(--glow);
+    transition: 0.3s;
+}
+
+header h1 span {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 15px;
+    color: white;
+    background: linear-gradient(135deg, #ff0050, #00f2ea);
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--line);
+    transition: 0.3s;
+}
+
+/* ===== "Choose your mode and play!" SUBTITLE COLOR ===== */
+header p,
+#subtitle {
+    color: var(--text);
+    opacity: 0.9;
+    margin: 8px 0 20px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+button, select {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mode-buttons button {
+    padding: 12px 18px;
+    border: 1px solid #ff7ac3;
+    border-radius: 15px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #00f2ea, #ff0050);
+    box-shadow: 0 0 15px #ff005044;
+    transition: 0.2s;
+}
+
+.mode-buttons button.active {
+    background: linear-gradient(135deg, #ff0050, #00f2ea);
+    box-shadow: 0 0 20px #00f2ea88;
+}
+
+.mode-buttons button:hover,
+.controls button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* ===== THEME-BASED DIFFICULTY DROPDOWN ===== */
+.difficulty {
+    margin: 15px 0;
+}
+
+select {
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--tile);
+    color: var(--line);
+    border: 2px solid var(--border);
+    font-weight: 900;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 0 12px var(--glow);
+    transition: 0.3s;
+}
+
+select option {
+    background-color: var(--container-bg);
+    color: var(--line);
+    font-weight: 900;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.score-card,
+.turn-card {
+    padding: 12px 5px;
+    border-radius: 16px;
+    background: var(--tile);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+/* ===== THEME-BASED PLAYER X / O LABELS, SYMBOLS & SCORES ===== */
+.score-card h3 {
+    font-size: 12px;
+    margin: 0;
+    transition: 0.3s;
+}
+
+.player-label.x,
+.symbol.x,
+#scoreX {
+    color: var(--x);
+    text-shadow: 0 0 10px var(--glow);
+    transition: 0.3s;
+}
+
+.player-label.o,
+.symbol.o,
+#scoreO {
+    color: var(--o);
+    text-shadow: 0 0 10px var(--glow);
+    transition: 0.3s;
+}
+
+.symbol {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.score {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* ===== CURRENT TURN & ROUND COLORS ===== */
+.turn-card small {
+    font-size: 11px;
+    color: var(--text);
+    opacity: 0.85;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.turn-card h2 {
+    color: var(--line);
+    margin: 3px;
+    transition: 0.3s;
+}
+
+.turn-card p,
+#round {
+    font-size: 12px;
+    margin: 0;
+    color: var(--line);
+    font-weight: 900;
+    transition: 0.3s;
+}
+
+.board {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 440px);
+    aspect-ratio: 1;
+    margin: auto;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    border: 3px solid var(--line);
+    border-radius: 20px;
+    background: var(--board-bg);
+    box-shadow: 0 0 20px var(--glow);
+}
+
+.cell {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--tile);
+    font-size: clamp(35px, 9vw, 75px);
+    font-weight: 900;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+    transform: scale(0.96);
+    filter: brightness(1.3);
+}
+
+.cell.x {
+    color: var(--x);
+    text-shadow: 0 0 15px var(--x);
+}
+
+.cell.o {
+    color: var(--o);
+    text-shadow: 0 0 15px var(--o);
+}
+
+.cell.winner {
+    z-index: 5;
+    animation: winnerGlow 0.5s infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        box-shadow: 0 0 5px var(--line);
+    }
+    to {
+        box-shadow: 0 0 25px var(--x);
+    }
+}
+
+/* ===== PERFECT CENTER WINNING LINE ===== */
+.winner-line {
+    position: absolute;
+    height: 7px;
+    width: 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--x), #ffffff, var(--o));
+    box-shadow: 0 0 10px var(--x), 0 0 20px var(--o);
+    z-index: 20;
+    pointer-events: none;
+    transform-origin: left center;
+    opacity: 0;
+    transition: width 0.35s ease, opacity 0.25s ease;
+}
+
+.winner-line.show {
+    opacity: 1;
+}
+
+#message {
+    min-height: 35px;
+    margin: 15px 0;
+    font-size: clamp(18px, 4vw, 26px);
+    font-weight: 900;
+    color: var(--line);
+    text-shadow: 0 0 12px var(--glow);
+    transition: 0.3s;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.controls button {
+    border: 1px solid #ff7ac3;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #00f2ea, #ff0050);
+    box-shadow: 0 0 15px #ff005044;
+    transition: 0.2s;
+}
+
+#resetScore {
+    background: linear-gradient(135deg, #ff0050, #ff7a00);
+}
+
+#changeTheme {
+    background: linear-gradient(135deg, #00f2ea, #0077ff);
+}
+
+/* ===== FOOTER TEXT ("TIC TAC TOE PRO" & THEME NAME) COLORS ===== */
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+footer #themeName {
+    color: var(--line);
+    text-shadow: 0 0 8px var(--glow);
+    transition: 0.3s;
+}
+
+/* THEME 1 - NEON */
+.theme-neon {
+    --body-bg: radial-gradient(#21105c, #050315);
+    --container-bg: #100b2d;
+    --board-bg: #100b2d;
+    --tile: #171247;
+    --border: #24dcff;
+    --line: #24dcff;
+    --x: #ff3ad7;
+    --o: #32eaff;
+    --text: #f0f4ff;
+    --glow: #3521ff66;
+}
+
+/* THEME 2 - WHITE */
+.theme-white {
+    --body-bg: #edf2ff;
+    --container-bg: white;
+    --board-bg: #f8faff;
+    --tile: white;
+    --border: #8da5f5;
+    --line: #183b9d;
+    --x: #1259e8;
+    --o: #ec258d;
+    --text: #10245e;
+    --glow: #b2c5ff66;
+}
+
+/* THEME 3 - WOOD */
+.theme-wood {
+    --body-bg: radial-gradient(#633719, #1c0b03);
+    --container-bg: #42200e;
+    --board-bg: #6e3918;
+    --tile: #c78b4d;
+    --border: #f3c17a;
+    --line: #ffcc83;
+    --x: #471d05;
+    --o: #fff5d6;
+    --text: #fff0d0;
+    --glow: #8b4d1b66;
+}
+
+.theme-wood .cell {
+    border: 3px solid #f0c18a;
+    background: linear-gradient(145deg, #f3c17b, #b87535);
+}
+
+/* THEME 4 - PURPLE */
+.theme-purple {
+    --body-bg: radial-gradient(#30005b, #080018);
+    --container-bg: #21004c;
+    --board-bg: #17003c;
+    --tile: #27035d;
+    --border: #00eaff;
+    --line: #00eaff;
+    --x: #ff4edb;
+    --o: #00eaff;
+    --text: #f5e6ff;
+    --glow: #8b00ff66;
+}
+
+/* THEME 5 - SPACE */
+.theme-space {
+    --body-bg: radial-gradient(#123478, #020b27);
+    --container-bg: #071a45;
+    --board-bg: #061438;
+    --tile: #071a45;
+    --border: #4b83ff;
+    --line: #46eaff;
+    --x: #46eaff;
+    --o: #ffb629;
+    --text: #e6f2ff;
+    --glow: #246bff55;
+}
+
+/* THEME 6 - CUTE */
+.theme-cute {
+    --body-bg: radial-gradient(#fff0ff, #e5d6ff);
+    --container-bg: #fff8ff;
+    --board-bg: #fff;
+    --tile: white;
+    --border: #ad83ff;
+    --line: #6739e6;
+    --x: #6739e6;
+    --o: #ff379c;
+    --text: #4b276f;
+    --glow: #ba7ce633;
+}
+
+.theme-cute .game-container {
+    border-radius: 35px;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+    body {
+        padding: 7px;
+    }
+
+    .game-container {
+        padding: 14px;
+        border-radius: 20px;
+    }
+
+    .board {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .cell {
+        border-radius: 10px;
+    }
+
+    .controls button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .score-card h3 {
+        font-size: 10px;
+    }
+
+    footer {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
